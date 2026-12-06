@@ -55,50 +55,50 @@ services:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health || exit 1"]
       <<: *common-healthcheck
 
-#   open-webui:
-#     image: ghcr.io/open-webui/open-webui:v0.12.4
-#     container_name: open-webui
-#     restart: unless-stopped
-#     depends_on:
-#       llama:
-#         condition: service_healthy
-#     ports:
-#       - "8001:8080"
-#     environment:
-#       # Point Open WebUI at llama.cpp's OpenAI-compatible API
-#       - OPENAI_API_BASE_URL=http://llama:8000/v1
-#       # llama.cpp doesn't require a real key; Open WebUI expects one to be set
-#       - OPENAI_API_KEY=local
-#       # Optional: makes first-run easier (admin user created on first visit)
-#       # - WEBUI_AUTH=true
-#       # Authentik settings
-#       - OAUTH_CLIENT_ID=$OAUTH_CLIENT_ID
-#       - OAUTH_CLIENT_SECRET=$OAUTH_CLIENT_SECRET
-#       - OAUTH_PROVIDER_NAME=authentik
-#       - OPENID_PROVIDER_URL=$OPENID_PROVIDER_URL
-#       - OPENID_REDIRECT_URI=$OPENID_REDIRECT_URI
-#       - WEBUI_URL=$WEBUI_URL
-#       - ENABLE_OAUTH_SIGNUP=true
-#       - ENABLE_LOGIN_FORM=false
-#       - OAUTH_MERGE_ACCOUNTS_BY_EMAIL=true
-#       - QDRANT_URI=http://qdrant:6333                                                                        
-#       - VECTOR_DB=qdrant
-#       - ENABLE_OPENAI_API=true
-#     networks:
-#       - hephaistos
-#     labels:
-#       - "traefik.enable=true"
-#       - "traefik.http.routers.open-webui.rule=Host(`llm.petits-bouts.com`)"
-#       - "traefik.http.routers.open-webui.entrypoints=websecure"
-#       - "traefik.http.services.open-webui.loadbalancer.server.port=8080"
-#     volumes:
-#       - open-webui-data:/app/backend/data
-#     healthcheck:
-#       test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
-#       <<: *common-healthcheck
-
-# # Read the documentation before using the `docker-compose.yml` file:
-# # https://docs.searxng.org/admin/installation-docker.html
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.12.4
+    container_name: open-webui
+    restart: unless-stopped
+    depends_on:
+      llama:
+        condition: service_healthy
+    ports:
+      - "8001:8080"
+    environment:
+      # Point Open WebUI at llama.cpp's OpenAI-compatible API
+      - OPENAI_API_BASE_URL=http://llama:8000/v1
+      # llama.cpp doesn't require a real key; Open WebUI expects one to be set
+      - OPENAI_API_KEY=local
+      # Optional: makes first-run easier (admin user created on first visit)
+      # - WEBUI_AUTH=true
+      # Authentik settings
+      - OAUTH_CLIENT_ID=$OAUTH_CLIENT_ID
+      - OAUTH_CLIENT_SECRET=$OAUTH_CLIENT_SECRET
+      - OAUTH_PROVIDER_NAME=authentik
+      - OPENID_PROVIDER_URL=$OPENID_PROVIDER_URL
+      - OPENID_REDIRECT_URI=$OPENID_REDIRECT_URI
+      - WEBUI_URL=$WEBUI_URL
+      - ENABLE_OAUTH_SIGNUP=true
+      - ENABLE_LOGIN_FORM=false
+      - OAUTH_MERGE_ACCOUNTS_BY_EMAIL=true
+   #    - QDRANT_URI=http://qdrant:6333                                                                        
+   #    - VECTOR_DB=qdrant
+      - ENABLE_OPENAI_API=true
+    networks:
+      - hephaistos
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.open-webui.rule=Host(`llm.petits-bouts.com`)"
+      - "traefik.http.routers.open-webui.entrypoints=websecure"
+      - "traefik.http.services.open-webui.loadbalancer.server.port=8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      <<: *common-healthcheck
+   
+   # Read the documentation before using the `docker-compose.yml` file:
+  # https://docs.searxng.org/admin/installation-docker.html
 #   searxng-core:
 #     container_name: searxng-core
 #     image: docker.io/searxng/searxng:2026.3.25-541c6c3cb
@@ -158,9 +158,9 @@ networks:
   hephaistos:
     external: true
 
-# volumes:
-#   open-webui-data:
-#   core-data:
+volumes:
+  open-webui-data:
+  core-data:
 #   valkey-data:
 
 # configs:
