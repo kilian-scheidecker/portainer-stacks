@@ -32,7 +32,7 @@ services:
       # Set to "true" only if you want the first OIDC login to auto-provision
       # the app owner account. Requires REGISTRATION_MODE=open while provisioning,
       # then flip back to "false" once the owner account exists.
-      OIDC_AUTO_PROVISION: "true"
+      OIDC_AUTO_PROVISION: "false"
     volumes:
       - ovumcy_data:/data           # SQLite DB + app data lives here (THIS gets backed up)
       - ovumcy_fence:/app/fence     # restore fence — must stay OUT of your backup set
