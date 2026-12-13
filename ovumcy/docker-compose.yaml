@@ -6,6 +6,7 @@ services:
     environment:
       # --- core ---
       REGISTRATION_MODE: open          # "open" or "closed"
+      AUDIT_LOG_ENABLED: "true"        # temporary — to see the real OIDC deny reason on stderr
       COOKIE_SECURE: "true"              # required once you're on HTTPS / using OIDC
       # Required. Generate with: openssl rand -base64 48
       SECRET_KEY: $OVUMCY_SECRET_KEY
