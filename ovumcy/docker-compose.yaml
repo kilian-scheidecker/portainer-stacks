@@ -7,6 +7,8 @@ services:
       # --- core ---
       REGISTRATION_MODE: open          # "open" or "closed"
       COOKIE_SECURE: "true"              # required once you're on HTTPS / using OIDC
+      # Required. Generate with: openssl rand -base64 48
+      SECRET_KEY: $OVUMCY_SECRET_KEY
 
       # --- OIDC / SSO via Authentik ---
       LOGIN_MODE: oidc_only
