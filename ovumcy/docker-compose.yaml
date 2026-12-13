@@ -1,0 +1,37 @@
+services:
+  ovumcy:
+    image: ghcr.io/ovumcy/ovumcy:v2.4.1
+    container_name: ovumcy
+    restart: unless-stopped
+    environment:
+      # --- core ---
+      REGISTRATION_MODE: open          # "open" or "closed"
+      COOKIE_SECURE: "true"              # required once you're on HTTPS / using OIDC
+
+      # --- OIDC / SSO via Authentik ---
+      LOGIN_MODE: oidc_only
+      OIDC_ISSUER_URL: $OVUMCY_OIDC_ISSUER
+      OIDC_CLIENT_ID: $OVUMCY_OIDC_CLIENT_ID
+      OIDC_CLIENT_SECRET: $OVUMCY_OIDC_CLIENT_SECRET
+      OIDC_REDIRECT_URL: $OVUMCY_OIDC_REDIRECT_URL
+      # Set to "true" only if you want the first OIDC login to auto-provision
+      # the app owner account (guarded auto-provision mentioned in the README).
+      OIDC_OWNER_AUTOPROVISION: "false"
+    volumes:
+      - ovumcy_data:/data   # SQLite DB + app data lives here
+    networks:
+      - hephaistos
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ovumcy.rule=Host(`ovumcy.company.com`)"
+      - "traefik.http.routers.ovumcy.entrypoints=websecure"
+      - "traefik.http.routers.ovumcy.tls=true"
+      - "traefik.http.routers.ovumcy.tls.certresolver=le"
+      - "traefik.http.services.ovumcy.loadbalancer.server.port=8080"
+
+networks:
+  hephaistos:
+    external: true
+
+volumes:
+  ovumcy_data:
