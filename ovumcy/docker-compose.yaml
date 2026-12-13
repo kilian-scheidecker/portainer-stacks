@@ -15,14 +15,16 @@ services:
       CALENDAR_FEED_FENCE_PATH: /app/fence/fence
 
       # --- OIDC / SSO via Authentik ---
-      LOGIN_MODE: oidc_only
+      OIDC_ENABLED: "true"
+      OIDC_LOGIN_MODE: oidc_only
       OIDC_ISSUER_URL: $OVUMCY_OIDC_ISSUER
       OIDC_CLIENT_ID: $OVUMCY_OIDC_CLIENT_ID
       OIDC_CLIENT_SECRET: $OVUMCY_OIDC_CLIENT_SECRET
       OIDC_REDIRECT_URL: $OVUMCY_OIDC_REDIRECT_URL
       # Set to "true" only if you want the first OIDC login to auto-provision
-      # the app owner account (guarded auto-provision mentioned in the README).
-      OIDC_OWNER_AUTOPROVISION: "false"
+      # the app owner account. Requires REGISTRATION_MODE=open while provisioning,
+      # then flip back to "false" once the owner account exists.
+      OIDC_AUTO_PROVISION: "false"
     volumes:
       - ovumcy_data:/data           # SQLite DB + app data lives here (THIS gets backed up)
       - ovumcy_fence:/app/fence     # restore fence — must stay OUT of your backup set
@@ -30,7 +32,7 @@ services:
       - hephaistos
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.ovumcy.rule=Host(`ovumcy.petits-bouts.com`)"
+      - "traefik.http.routers.ovumcy.rule=Host(`ovumcy.company.com`)"
       - "traefik.http.routers.ovumcy.entrypoints=websecure"
       - "traefik.http.routers.ovumcy.tls=true"
       - "traefik.http.routers.ovumcy.tls.certresolver=le"
