@@ -9,6 +9,10 @@ services:
       COOKIE_SECURE: "true"              # required once you're on HTTPS / using OIDC
       # Required. Generate with: openssl rand -base64 48
       SECRET_KEY: $OVUMCY_SECRET_KEY
+      TZ: Europe/Zurich
+      # Must live on a volume that is NEVER included in your database backups —
+      # it's what lets Ovumcy tell "fresh container" apart from "restored backup".
+      CALENDAR_FEED_FENCE_PATH: /app/fence/fence
 
       # --- OIDC / SSO via Authentik ---
       LOGIN_MODE: oidc_only
@@ -20,7 +24,8 @@ services:
       # the app owner account (guarded auto-provision mentioned in the README).
       OIDC_OWNER_AUTOPROVISION: "false"
     volumes:
-      - ovumcy_data:/data   # SQLite DB + app data lives here
+      - ovumcy_data:/data           # SQLite DB + app data lives here (THIS gets backed up)
+      - ovumcy_fence:/app/fence     # restore fence — must stay OUT of your backup set
     networks:
       - hephaistos
     labels:
@@ -37,3 +42,4 @@ networks:
 
 volumes:
   ovumcy_data:
+  ovumcy_fence:
