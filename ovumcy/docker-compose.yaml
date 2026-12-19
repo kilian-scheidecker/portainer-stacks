@@ -1,6 +1,6 @@
 services:
   ovumcy:
-    image: ghcr.io/ovumcy/ovumcy-web:v2.4.1
+    image: ghcr.io/ovumcy/ovumcy-web:v2.5.0
     container_name: ovumcy
     restart: unless-stopped
     environment:
