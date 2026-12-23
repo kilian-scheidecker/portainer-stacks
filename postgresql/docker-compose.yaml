@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgis/postgis:18-3.6
-    container-name: postgres
+    container_name: postgres
     environment:
       POSTGRES_USER: $POSTGRES_USER
       POSTGRES_PASSWORD: $POSTGRES_PASSWORD
@@ -15,7 +15,7 @@ services:
   # http://localhost:5050 (no login, servers pre-registered from pgadmin-servers.json)
   pgadmin:
     image: dpage/pgadmin4:9.11.0
-    container-name: pgadmin
+    container_name: pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: $PGADMIN_DEFAULT_EMAIL
       PGADMIN_DEFAULT_PASSWORD: $PGADMIN_DEFAULT_PASSWORD
