@@ -30,6 +30,12 @@ services:
     depends_on:
       - postgres
 
+
+networks:
+  postgres:
+    external: true
+
+
 volumes:
   pgdata:
   pgadmin4:
